@@ -1,0 +1,19 @@
+name: sbo-md
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - rdkit                # SMILES -> 3D structure
+  - ambertools           # antechamber (GAFF2 + AM1-BCC charges), tleap
+  - openff-toolkit       # OpenFF force fields, Python API
+  - openff-interchange   # exports parameterized systems to GROMACS format
+  - parmed               # converting between file formats
+  - packmol              # packing molecules into a box
+  - mdanalysis           # trajectory analysis
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - py3dmol              # 3D molecule viewer in Jupyter
+  - jupyterlab
+  - ipykernel
