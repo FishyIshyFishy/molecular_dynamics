@@ -1,4 +1,8 @@
 CLAUDE.md
 AGENTS.md
 
-slurm_reminders.md
+notes/
+data/
+
+# CHARMM force field files: downloaded by scripts/parameterize_charmm.py (18 MB)
+forcefield/

@@ -4,12 +4,10 @@ channels:
 dependencies:
   - python=3.11
   - rdkit                # SMILES -> 3D structure
-  - ambertools           # antechamber (GAFF2 + AM1-BCC charges), tleap
-  - openff-toolkit       # OpenFF force fields, Python API
-  - openff-interchange   # exports parameterized systems to GROMACS format
-  - parmed               # converting between file formats
-  - packmol              # packing molecules into a box
+  - networkx             # bond graph, used to build the CHARMM topology
+  - packmol=21.2.1       # packing molecules into a box (versions 100+ are a rewrite that is very slow here)
   - mdanalysis           # trajectory analysis
+  - pyedr                # reads GROMACS energy files (.edr)
   - numpy
   - scipy
   - pandas

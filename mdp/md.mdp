@@ -1,0 +1,52 @@
+; Molecular dynamics stage. Values in curly braces are filled in by scripts/setup_survey.py.
+; {description}
+
+integrator          = md        ; leap-frog: the standard algorithm for stepping positions and velocities forward
+dt                  = {dt}      ; time step (ps). 0.002 ps = 2 fs
+nsteps              = {nsteps}  ; number of steps; total time = nsteps * dt
+
+; Output
+nstxout-compressed  = {nstxtc}  ; write positions to the trajectory (.xtc) every this many steps
+nstenergy           = 500       ; write energies, temperature, pressure, density (.edr) every this many steps
+nstlog              = 5000      ; write a progress line to the log file every this many steps
+nstcalcenergy       = 50        ; compute energies only every this many steps (computing them every step is slow)
+
+; Bonds to hydrogen are held at fixed length. Their vibration is the fastest motion in the system,
+; and removing it is what allows a 2 fs time step. LINCS is the algorithm that enforces the fixed lengths.
+constraints         = h-bonds
+constraint-algorithm = lincs
+continuation        = {continuation}  ; yes = continuing from a previous stage
+
+; Forces between atoms that are not bonded to each other (same as in em.mdp)
+cutoff-scheme       = Verlet
+coulombtype         = PME
+rcoulomb            = 1.2
+fourier-spacing     = 0.12
+rvdw                = 1.2
+vdw-modifier        = Force-switch
+rvdw-switch         = 1.0
+DispCorr            = no
+pbc                 = xyz
+
+; Thermostat: keeps the average temperature at ref-t by rescaling velocities.
+tcoupl              = V-rescale
+tc-grps             = System
+tau-t               = 1.0       ; ps, how quickly the temperature is pulled toward ref-t
+nsttcouple          = 50        ; apply the thermostat every this many steps
+ref-t               = {temperature}  ; K
+
+; Barostat: lets the box volume change so the average pressure is ref-p.
+; "no" = fixed volume (called NVT); "C-rescale" = constant pressure (called NPT).
+pcoupl              = {pcoupl}
+pcoupltype          = isotropic ; the box stays a cube and changes size equally in x, y, z
+tau-p               = 2.0       ; ps, how quickly the volume responds
+nstpcouple          = 50        ; apply the barostat every this many steps
+ref-p               = {pressure}  ; bar
+compressibility     = 4.5e-5    ; 1/bar; value for water. It only affects how fast the volume responds.
+
+; Starting velocities
+gen-vel             = {gen_vel}  ; yes = draw random velocities for this temperature
+gen-temp            = {temperature}
+gen-seed            = {seed}
+
+comm-mode           = linear    ; remove any drift of the whole system

@@ -1,0 +1,22 @@
+; Energy minimization: move atoms downhill in energy to remove overlaps left by packing.
+; No time passes in this stage.
+
+integrator          = steep     ; steepest descent: each step moves atoms along the force
+emtol               = 500       ; stop when the largest force is below this (kJ/mol/nm)
+emstep              = 0.01      ; first step size (nm)
+nsteps              = 20000     ; upper limit on steps
+
+; How forces between atoms that are not bonded to each other are computed.
+cutoff-scheme       = Verlet    ; standard GROMACS bookkeeping of which atoms are near which
+coulombtype         = PME       ; particle mesh Ewald: the standard method for electrostatics in a periodic box,
+                                ; exact within the cutoff and computed on a grid beyond it
+rcoulomb            = 1.2       ; nm, where the two parts of PME hand over
+fourier-spacing     = 0.12      ; nm, PME grid spacing
+rvdw                = 1.2       ; nm, van der Waals (short-range attraction/repulsion) cutoff
+vdw-modifier        = Force-switch  ; the van der Waals force goes smoothly to zero ...
+rvdw-switch         = 1.0       ; ... starting at this distance (nm)
+DispCorr            = no        ; no average correction for the attraction lost beyond the cutoff
+; These are the CHARMM settings from the GROMACS manual (also what CHARMM-GUI writes). CHARMM was
+; fitted with them, so using them is part of using the force field correctly.
+pbc                 = xyz       ; periodic boundaries in all three directions
+constraints         = none
